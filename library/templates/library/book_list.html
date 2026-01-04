@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Book List</h1>
+    <a href="{% url 'book_create' %}">+ Add Book</a>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Author</th>
+            <th>Actions</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <th>{{book.title}}</th>
+            <th>{{book.price}}</th>
+            <th>{{book.author.name}}</th>
+            <th>
+                <a href="{% url 'book_update' book.id %}">Edit</a>
+                <a href="{% url 'book_delete' book.id %}">Delete</a>
+            </th>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>

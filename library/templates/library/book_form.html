@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Add Book</h1>
+    <!-- <form method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Title" value="{{ book.title|default:'' }}">
+        <input type="text" name="price" placeholder="Price" value="{{ book.price|default:'' }}">
+        <select name="author">
+            {% for author in authors %}
+            <option value="{{ author.id }}" {% if author == book.author %}selected{% endif %}>{{ author.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Save</button>
+    </form> -->
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="text" name="{{ form.title.name }}" value="{{ form.title.value|default_if_none:'' }}" placeholder="Title"> {% for error in form.title.errors %}
+        <p style="color:red">{{ error }}</p>
+        {% endfor %}
+
+        <input type="text" name="{{ form.price.name }}" value="{{ form.price.value|default_if_none:'' }}" placeholder="Price"> {% for error in form.price.errors %}
+        <p style="color:red">{{ error }}</p>
+        {% endfor %} {{ form.author }} {% for error in form.author.errors %}
+        <p style="color:red">{{ error }}</p>
+        {% endfor %}
+
+        <button type="submit">Save</button>
+    </form>
+
+</body>
+
+</html>
